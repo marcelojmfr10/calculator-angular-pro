@@ -1,59 +1,44 @@
-# ZonelessCalculator
+# 01-zoneless-calculator
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.2.
+Calculadora con detección de cambios zoneless y tests.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 19.0.0
+- TypeScript 5.6.2
+- Tailwind CSS 4.1.11
+- daisyUI 5.0.50
+- RxJS 7.8.0
 
-```bash
-ng serve
-```
+## Arquitectura
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Lógica de cálculo en el servicio con signals; componentes solo presentan y emiten pulsaciones.
 
-## Code scaffolding
+### Estructura
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Ruta | Contenido |
+|---|---|
+| `src/app/calculator/components/` | calculator y calculator-button |
+| `src/app/calculator/services/` | `calculator.service.ts`: lógica |
+| `src/app/calculator/views/` | Vista contenedora |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Puesta en marcha
 
 ```bash
-ng build
+pnpm install
+pnpm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Scripts
 
-## Running unit tests
+| Comando | Ejecuta |
+|---|---|
+| `pnpm start` | `ng serve` |
+| `pnpm run build` | `npm run test && ng build` |
+| `pnpm run watch` | `ng build --watch --configuration development` |
+| `pnpm test` | `ng test --no-watch --no-progress --browsers=ChromeHeadless` |
+| `pnpm run test:coverage` | `ng test --code-coverage` |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Notas
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `build` ejecuta antes los tests (requiere Chrome headless).
